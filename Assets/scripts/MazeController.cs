@@ -141,7 +141,13 @@ public class MazeController : MonoBehaviour {
 		if (geneticAlgorithm.busy) geneticAlgorithm.Epoch ();
 		RenderFittestChromosomePath ();
 		TextMesh textMesh = text.GetComponent<TextMesh> ();
-		Vector3 lastPosition = pathTiles.Last ().transform.position;
-		textMesh.text = "Generation: " + geneticAlgorithm.generation + " (" + lastPosition.x + "," + lastPosition.z + ")";
+		// pathTiles stays empty until a genome produces a non-zero route, so Last()
+		// would throw on the opening frames.
+		string positionLabel = "";
+		if (pathTiles.Count > 0) {
+			Vector3 lastPosition = pathTiles.Last ().transform.position;
+			positionLabel = " (" + lastPosition.x + "," + lastPosition.z + ")";
+		}
+		textMesh.text = "Generation: " + geneticAlgorithm.generation + positionLabel;
 	}
 }

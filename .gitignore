@@ -75,3 +75,11 @@ prepros.cfg
 prepros.cfg.meta
 *.swp
 */*.swp
+
+# Unity generated (standard)
+[Ll]ogs/
+[Uu]serSettings/
+
+# Unity auto-baked per-machine data (regenerated on demand)
+Assets/bob's maze/
+Assets/bob's maze.meta
